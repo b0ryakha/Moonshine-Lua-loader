@@ -12,7 +12,7 @@ For information about the API, see [Documentation.md](Documentation.md) file.
 For comfortable use, recommended to download [Lua extension by sumneko](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) & [declarations.lua](declarations.lua) (VSCode).
 
 ## Code examples
-You can view code examples using the API in [Examples.md](Examples.md) file
+You can view code examples using the API in the [examples](examples/) folder.
 
 ## Building
 ### Built with:

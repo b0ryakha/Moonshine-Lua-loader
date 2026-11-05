@@ -11,7 +11,6 @@ namespace API
     static std::unordered_map<ushort_t, sf::IpAddress> clients;
 
     static std::optional<sf::UdpSocket> l_socket;
-    static const sf::IpAddress l_ip = sf::IpAddress::getLocalAddress();
     static ushort_t l_port = 0;
 
     static char socket_type = '\0';
@@ -89,7 +88,7 @@ namespace API
                 clients[recipient_port] = std::move(recipient_ip);
 
             for (auto it = clients.begin(), end = clients.end(); it != end; ++it) {
-                if (it->first == l_port && it->second == l_ip)
+                if (it->first == l_port && it->second == sf::IpAddress::getLocalAddress())
                     continue;
 
                 if (l_socket->send(packet, it->second, it->first) == sf::Socket::Disconnected) {
@@ -171,7 +170,7 @@ namespace API
     }
 
     static int network_get_local_address(lua_State* L) {
-        lua_pushstring(L, l_ip.toString().c_str());
+        lua_pushstring(L, sf::IpAddress::getLocalAddress().toString().c_str());
         return 1;
     }
 }
