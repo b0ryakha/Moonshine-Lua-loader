@@ -70,8 +70,6 @@ namespace API
             static_cast<float>(Application::instance()->getInitSize().y) / static_cast<float>(Application::instance()->getSize().y)
         );
 
-        auto width = font.getGlyph('A', font.get_size(), false).bounds.width;
-
         Application::instance()->draw(text);
         return 0;
     }

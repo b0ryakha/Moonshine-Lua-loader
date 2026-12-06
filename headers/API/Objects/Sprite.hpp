@@ -136,6 +136,26 @@ namespace API
                 return 1;
             };
 
+            static auto set_rect = [](lua_State* L) {
+                auto self = lhelper::get_object<Sprite>(L, "Sprite", 1);
+                int x = static_cast<int>(luaL_checknumber(L, 2));
+                int y = static_cast<int>(luaL_checknumber(L, 3));
+                int w = static_cast<int>(luaL_checknumber(L, 4));
+                int h = static_cast<int>(luaL_checknumber(L, 5));
+
+                self->setTextureRect(sf::IntRect(x, y, w, h));
+                return 0;
+            };
+
+            static auto get_rect = [](lua_State* L) {
+                const auto self = lhelper::get_object<Sprite>(L, "Sprite", 1);
+                lua_pushnumber(L, self->getTextureRect().left);
+                lua_pushnumber(L, self->getTextureRect().top);
+                lua_pushnumber(L, self->getTextureRect().width);
+                lua_pushnumber(L, self->getTextureRect().height);
+                return 4;
+            };
+
             static auto rotate = [](lua_State* L) {
                 auto self = lhelper::get_object<Sprite>(L, "Sprite", 1);
                 double angle = luaL_checknumber(L, 2);
@@ -195,6 +215,8 @@ namespace API
                     else if (key == "get_origin") lua_pushcfunction(L, get_origin);
                     else if (key == "set_size") lua_pushcfunction(L, set_size);
                     else if (key == "get_size") lua_pushcfunction(L, get_size);
+                    else if (key == "set_rect") lua_pushcfunction(L, set_rect);
+                    else if (key == "get_rect") lua_pushcfunction(L, get_rect);
                     else if (key == "scale") lua_pushcfunction(L, scale);
                     else if (key == "rotate") lua_pushcfunction(L, rotate);
                     else if (key == "move") lua_pushcfunction(L, move);

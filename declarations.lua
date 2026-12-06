@@ -129,6 +129,15 @@ function Sprite:set_size(w, h) end
 ---@return Vector2
 function Sprite:get_size() end
 
+---@param x integer
+---@param y integer
+---@param w integer
+---@param h integer
+function Sprite:set_rect(x, y, w, h) end
+
+---@return number, number, number, number
+function Sprite:get_rect() end
+
 ---@param x_factor number
 ---@param y_factor number
 function Sprite:scale(x_factor, y_factor) end

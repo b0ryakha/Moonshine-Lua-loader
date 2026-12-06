@@ -168,6 +168,8 @@
   - [get_origin()](#sprite.get_origin)
   - [set_size()](#sprite.set_size)
   - [get_size()](#sprite.get_size)
+  - [set_rect()](#sprite.set_rect)
+  - [get_rect()](#sprite.get_rect)
   - [scale()](#sprite.scale)
   - [rotate()](#sprite.rotate)
   - [move()](#sprite.move)
@@ -1397,6 +1399,30 @@ sprite_object:get_size(): Vector2
 ```
 
 Returns the size of the sprite.
+
+---
+
+#### <a name="sprite.set_rect"></a> ```set_rect```
+```lua
+sprite_object:set_rect(x: integer, y: integer, w: integer, h: integer)
+```
+| Name  | Type      | Description                       |
+| :---: | :---:     | :---:                             |
+| x     | ```integer``` | New x for texture             |
+| y     | ```integer``` | New y origin for texture      |
+| w     | ```integer``` | New width for texture         |
+| h     | ```integer``` | New heigth origin for texture |
+
+Sets a new rect for the sprite texture.
+
+---
+
+#### <a name="sprite.get_rect"></a> ```get_rect```
+```lua
+sprite_object:get_rect(): integer, integer, integer, integer
+```
+
+Returns the rect (x, y, w, h) of the sprite texture.
 
 ---
 
