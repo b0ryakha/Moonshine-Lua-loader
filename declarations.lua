@@ -12,9 +12,11 @@ Vector2 = {}
 
 ---@param x number
 ---@param y number
+---@nodiscard
 ---@return Vector2
 function Vector2:new(x, y) end
 
+---@nodiscard
 ---@return Vector2
 function Vector2:copy() end
 
@@ -30,19 +32,24 @@ Color = {}
 ---@param g integer
 ---@param b integer
 ---@param a? integer default = 255
+---@nodiscard
 ---@return Color
 function Color:new(r, g, b, a) end
 
 ---@param hex string
+---@nodiscard
 ---@return Color
 function Color:new(hex) end
 
+---@nodiscard
 ---@return Color
 function Color:copy() end
 
+---@nodiscard
 ---@return integer, integer, integer, integer
 function Color:unpack() end
 
+---@nodiscard
 ---@return string
 function Color:to_hex() end
 
@@ -50,25 +57,31 @@ function Color:to_hex() end
 ---@class (exact) Font
 Font = {}
 
+---@nodiscard
 ---@return Font
 ---@param name string
 ---@param size integer
 ---@param style? string default = "r"
 function Font:new(name, size, style) end
 
+---@nodiscard
 ---@return Font
 function Font:copy() end
 
+---@nodiscard
 ---@return string
 function Font:get_family() end
 
+---@nodiscard
 ---@return integer
 function Font:get_size() end
 
+---@nodiscard
 ---@return string
 function Font:get_style() end
 
 ---@param symbol string -> symbol
+---@nodiscard
 ---@return Vector2
 function Font:get_bounds(symbol) end
 
@@ -83,15 +96,18 @@ Sprite = {}
 ---@param t_y? integer default = nil
 ---@param t_w? integer default = w
 ---@param t_h? integer default = h
+---@nodiscard
 ---@return Sprite
 function Sprite:new(path, w, h, t_x, t_y, t_w, t_h) end
 
+---@nodiscard
 ---@return Sprite
 function Sprite:copy() end
 
 ---@param color Color
 function Sprite:set_color(color) end
 
+---@nodiscard
 ---@return Color
 function Sprite:get_color() end
 
@@ -99,12 +115,14 @@ function Sprite:get_color() end
 ---@param y integer
 function Sprite:set_pos(x, y) end
 
+---@nodiscard
 ---@return Vector2
 function Sprite:get_pos() end
 
 ---@param angle number [0 - 360]
 function Sprite:set_rotation(angle) end
 
+---@nodiscard
 ---@return number
 function Sprite:get_rotation() end
 
@@ -112,6 +130,7 @@ function Sprite:get_rotation() end
 ---@param y_factor number
 function Sprite:set_scale(x_factor, y_factor) end
 
+---@nodiscard
 ---@return Vector2
 function Sprite:get_scale() end
 
@@ -119,6 +138,7 @@ function Sprite:get_scale() end
 ---@param y number
 function Sprite:set_origin(x, y) end
 
+---@nodiscard
 ---@return Vector2
 function Sprite:get_origin() end
 
@@ -126,6 +146,7 @@ function Sprite:get_origin() end
 ---@param h integer
 function Sprite:set_size(w, h) end
 
+---@nodiscard
 ---@return Vector2
 function Sprite:get_size() end
 
@@ -135,6 +156,7 @@ function Sprite:get_size() end
 ---@param h integer
 function Sprite:set_rect(x, y, w, h) end
 
+---@nodiscard
 ---@return number, number, number, number
 function Sprite:get_rect() end
 
@@ -153,12 +175,14 @@ function Sprite:move(x_offset, y_offset) end
 ---@class (exact) Sound
 Sound = {}
 
+---@nodiscard
 ---@return Sound
 ---@param path string
 ---@param volume integer [0 - 100]
 ---@param is_repeat? boolean default = false
 function Sound:new(path, volume, is_repeat) end
 
+---@nodiscard
 ---@return Sound
 function Sound:copy() end
 
@@ -167,21 +191,25 @@ function Sound:play(is_reset) end
 
 function Sound:stop() end
 
+---@nodiscard
 ---@return string
 function Sound:get_path() end
 
 ---@param volume integer [0 - 100]
 function Sound:set_volume(volume) end
 
+---@nodiscard
 ---@return integer
 function Sound:get_volume() end
 
 ---@param is_repeat boolean
 function Sound:set_loop(is_repeat) end
 
+---@nodiscard
 ---@return boolean
 function Sound:get_loop() end
 
+---@nodiscard
 ---@return boolean
 function Sound:is_play() end
 
@@ -189,6 +217,7 @@ function Sound:is_play() end
 ---@class (exact) View
 View = {}
 
+---@nodiscard
 ---@return View
 ---@param x? integer default = nil
 ---@param y? integer default = nil
@@ -196,6 +225,7 @@ View = {}
 ---@param h? integer default = nil
 function View:new(x, y, w, h) end
 
+---@nodiscard
 ---@return View
 function View:copy() end
 
@@ -211,6 +241,7 @@ function View:set_port(x, y, w, h) end
 ---@param y integer
 function View:set_center(x, y) end
 
+---@nodiscard
 ---@return Vector2
 function View:get_size() end
 
@@ -221,6 +252,7 @@ function View:set_size(w, h) end
 ---@param zoom_factor number
 function View:set_zoom(zoom_factor) end
 
+---@nodiscard
 ---@return integer
 function View:get_rotation() end
 
@@ -239,6 +271,7 @@ styles = {
 ---@param is_visible boolean
 function window.set_visible(is_visible) end
 
+---@nodiscard
 ---@return boolean
 function window.is_open() end
 
@@ -256,6 +289,7 @@ function window.close() end
 ---@param h? integer default = window.get_size().y
 function window.capture(path, x, y, w, h) end
 
+---@nodiscard
 ---@return Vector2
 function window.get_size() end
 
@@ -263,6 +297,7 @@ function window.get_size() end
 ---@param h integer
 function window.set_size(w, h) end
 
+---@nodiscard
 ---@return Vector2
 function window.get_pos() end
 
@@ -305,6 +340,7 @@ function render.sprite(sprite) end
 
 ---@param font Font
 ---@param text string
+---@nodiscard
 ---@return Vector2
 function render.measure_text(font, text) end
 
@@ -361,12 +397,15 @@ function render.polygon(points) end
 
 globalvars = {}
 
+---@nodiscard
 ---@return string
 function globalvars.get_executable_path() end
 
+---@nodiscard
 ---@return string
 function globalvars.get_os_name() end
 
+---@nodiscard
 ---@return table<integer, string>
 function globalvars.get_args() end
 
@@ -375,20 +414,24 @@ cmath = {}
 
 ---@param min integer
 ---@param max integer
+---@nodiscard
 ---@return integer
 function cmath.rand_int(min, max) end
 
 ---@param min number
 ---@param max number
+---@nodiscard
 ---@return number
 function cmath.rand_double(min, max) end
 
 ---@param start_v number
 ---@param end_v number
 ---@param time number
+---@nodiscard
 ---@return number
 function cmath.lerp(start_v, end_v, time) end
 
+---@nodiscard
 ---@return number
 ---@param number number
 ---@param lower number
@@ -396,12 +439,14 @@ function cmath.lerp(start_v, end_v, time) end
 function cmath.clamp(number, lower, upper) end
 
 ---@param number number
+---@nodiscard
 ---@return integer
 function cmath.round(number) end
 
 
 file = {}
 
+---@nodiscard
 ---@return table<integer, string>
 ---@param path string
 ---@param line_number? integer default = file.line_count(path) aka all
@@ -428,10 +473,12 @@ function file.create(path) end
 function file.remove(path) end
 
 ---@param path string to file | folder
+---@nodiscard
 ---@return boolean
 function file.exists(path) end
 
 ---@param path string to file
+---@nodiscard
 ---@return integer
 function file.line_count(path) end
 
@@ -443,6 +490,7 @@ function file.clear(path) end
 function file.rename(path, new_name) end
 
 ---@param path string to folder
+---@nodiscard
 ---@return table<integer, string>
 function file.get_list(path) end
 
@@ -465,9 +513,11 @@ function network.send(ip, port, packet) end
 ---@param packet table<integer, number | string | boolean>
 function network.send(packet) end
 
+---@nodiscard
 ---@return table<integer, number | string | boolean> | nil
 function network.receive() end
 
+---@nodiscard
 ---@return string
 function network.get_local_address() end
 
@@ -499,9 +549,11 @@ cursors = {
 	NotAllowed = 0
 }
 
+---@nodiscard
 ---@return Vector2
 function cursor.get_pos() end
 
+---@nodiscard
 ---@return boolean
 function cursor.in_window() end
 
@@ -509,6 +561,7 @@ function cursor.in_window() end
 ---@param y integer
 ---@param w integer
 ---@param h integer
+---@nodiscard
 ---@return boolean
 function cursor.is_bound(x, y, w, h) end
 
@@ -624,10 +677,12 @@ keys = {
 }
 
 ---@param return_symbol? boolean default = false
+---@nodiscard
 ---@return keys | string -> key | symbol
 function keyboard.get_pressed(return_symbol) end
 
 ---@param key? keys
+---@nodiscard
 ---@return boolean | string -> boolean | symbol
 function keyboard.is_pressed(key) end
 
@@ -643,22 +698,27 @@ buttons = {
 	XButton2 = 0
 }
 
+---@nodiscard
 ---@return integer
 function mouse.get_pressed() end
 
 ---@param button buttons
+---@nodiscard
 ---@return boolean
 function mouse.is_pressed(button) end
 
+---@nodiscard
 ---@return boolean
 function mouse.is_scrolling_up() end
 
+---@nodiscard
 ---@return boolean
 function mouse.is_scrolling_down() end
 
 
 hotreload = {}
 
+---@nodiscard
 ---@return table<string, any>
 function hotreload.get_state() end
 
