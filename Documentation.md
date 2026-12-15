@@ -338,6 +338,8 @@ Render polygon on the screen.
 ```lua
 local default = styles.Default
 local fullscreen = styles.Fullscreen
+local borderless = styles.Borderless
+local fixed = styles.Fixed
 ```
 
 #### <a name="window.set_visible"></a> ```set_visible```

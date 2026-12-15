@@ -6,7 +6,7 @@
             "request": "launch",
             "name": "Debug",
             "program": "${command:cmake.launchTargetPath}",
-            "args": [ "${workspaceFolder}/examples/hot_reload.lua" ],
+            "args": [ "${workspaceFolder}/examples/window_style.lua" ],
             "cwd": "${command:cmake.getLaunchTargetDirectory}"
         }
     ]

@@ -265,7 +265,9 @@ window = {}
 ---@enum styles
 styles = {
 	Default = 0,
-	Fullscreen = 0
+	Fullscreen = 0,
+	Borderless = 0,
+	Fixed = 0
 }
 
 ---@param is_visible boolean

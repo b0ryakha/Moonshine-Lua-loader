@@ -92,7 +92,34 @@ void Application::render() {
 }
 
 void Application::update() {
-    if (!RenderWindow::pollEvent(event)) return;
+    sf::VideoMode mode;
+    sf::Uint32 style;
+    bool has_style_request = false;
+
+    {
+        std::lock_guard<std::mutex> lock(style_mutex);
+
+        if (style_pending) {
+            mode = new_mode;
+            style = new_style;
+            has_style_request = true;
+        }
+    }
+
+    if (has_style_request) {
+        RenderWindow::create(mode, title, style, settings);
+        RenderWindow::setActive(false);
+
+        {
+            std::lock_guard<std::mutex> lock(style_mutex);
+            style_pending = false;
+        }
+
+        style_cv.notify_all();
+    }
+
+    if (!RenderWindow::pollEvent(event))
+        return;
 
     if (is_main_menu && !lua.is_open()) {
         textbox->handleEvent(event);
@@ -113,14 +140,6 @@ void Application::update() {
     if (need_close || event.type == sf::Event::Closed) {
         RenderWindow::close();
         std::exit(0);
-    }
-
-    if (new_style != sf::Style::None) {
-        RenderWindow::create(new_mode, title, new_style, settings);
-        RenderWindow::setActive(false); // because window is using in another thread and it is active there.
-
-        std::lock_guard<std::mutex> lock(style_lock);
-        new_style = sf::Style::None;
     }
 
     if (event.type == sf::Event::MouseEntered) {
@@ -158,13 +177,17 @@ sf::Vector2u Application::getInitSize() const {
 }
 
 void Application::setStyle(const sf::VideoMode& mode, sf::Uint32 style) {
-    style_lock.lock();
-    new_mode = mode;
-    new_style = style;
-    style_lock.unlock();
+    {
+        std::lock_guard<std::mutex> lock(style_mutex);
+        new_mode = mode;
+        new_style = style;
+        style_pending = true;
+    }
 
     RenderWindow::setActive(false);
 
-    while (new_style != sf::Style::None) //wait main thread
-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::unique_lock<std::mutex> lock(style_mutex);
+    style_cv.wait(lock, [this] {
+        return !style_pending;
+    });
 }

@@ -207,12 +207,24 @@ namespace API
         if (args.size() != 1)
             args.error("Incorrect number of arguments!");
 
-        if (args.get<int>() == 0) {
-            auto old_size = Application::instance()->getOldSize();
-            Application::instance()->setStyle(sf::VideoMode(old_size.x, old_size.y), sf::Style::Default);
-        }
-        else {
-            Application::instance()->setStyle(sf::VideoMode::getDesktopMode(), sf::Style::Fullscreen);
+        int style = args.get<int>();
+        const auto old_size = Application::instance()->getOldSize();
+
+        switch (style) {
+            case 0:
+                Application::instance()->setStyle(sf::VideoMode(old_size.x, old_size.y), sf::Style::Default);
+                break;
+            case 1:
+                Application::instance()->setStyle(sf::VideoMode::getDesktopMode(), sf::Style::Fullscreen);
+                break;
+            case 2:
+                Application::instance()->setStyle(sf::VideoMode(old_size.x, old_size.y), sf::Style::None);
+                break;
+            case 3:
+                Application::instance()->setStyle(sf::VideoMode(old_size.x, old_size.y), sf::Style::Close);
+                break;
+            default:
+                args.error("Unknown style!");
         }
         
         return 0;

@@ -97,7 +97,7 @@ void Script::open_API() {
     });
 
     std::vector<std::pair<std::string, LuaMultiValue_t>> SFML_STYLES;
-    constexpr std::array<std::string_view, 2> SFML_STYLES_NAME = { "Default", "Fullscreen" };
+    constexpr std::array<std::string_view, 4> SFML_STYLES_NAME = { "Default", "Fullscreen", "Borderless", "Fixed" };
 
     for (int i = 0, size = SFML_STYLES_NAME.size(); i < size; ++i)
         SFML_STYLES.emplace_back(std::make_pair(SFML_STYLES_NAME[i], lua_Number(i)));

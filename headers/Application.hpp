@@ -1,6 +1,8 @@
 #pragma once
 #include "Script.hpp"
 
+#include <condition_variable>
+#include <mutex>
 #include <SFML/Graphics.hpp>
 
 class Label;
@@ -18,9 +20,12 @@ private:
     static inline sf::ContextSettings settings = sf::ContextSettings(0, 0, 16);
     sf::Vector2u old_size = init_size;
 
-    sf::Uint32 new_style = sf::Style::None;
+    std::mutex style_mutex;
+    std::condition_variable style_cv;
+    bool style_pending = false;
+
     sf::VideoMode new_mode;
-    std::mutex style_lock;
+    sf::Uint32 new_style = sf::Style::Default;
 
     sf::Sprite* background = nullptr;
     Label* hint = nullptr;
