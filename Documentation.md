@@ -42,6 +42,8 @@
   - [await()](#window.await)
   - [set_icon()](#window.set_icon)
   - [set_style()](#window.set_style)
+  - [minimize()](#window.minimize)
+  - [maximize()](#window.maximize)
   </details>
   
 <details><summary>:wrench: Keyboard</summary>
@@ -532,6 +534,24 @@ window.set_style(style_code: styles)
 | style_code | ```styles``` | style from 'styles' enum |
 
 Sets the window a new style.
+
+---
+
+#### <a name="window.minimize"></a> ```minimize```
+```lua
+window.minimize()
+```
+
+Minimize the window.
+
+---
+
+#### <a name="window.maximize"></a> ```maximize```
+```lua
+window.maximize()
+```
+
+Maximize the window.
 
 
 ### <a name="Keyboard"></a> :wrench: Keyboard

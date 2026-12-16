@@ -10,6 +10,13 @@
 #include <thread>
 #include <chrono>
 
+#ifdef _WIN32
+#include <windows.h>
+#elif defined(__linux__)
+#include <xcb/xcb.h>
+#include <cstdlib>
+#endif
+
 namespace API
 {
     static int window_set_visible(lua_State* L) {
@@ -227,6 +234,145 @@ namespace API
                 args.error("Unknown style!");
         }
         
+        return 0;
+    }
+
+    static int window_minimize(lua_State* L) {
+        LuaStack args(L, "window.minimize");
+        bool ok = false;
+
+        #ifdef _WIN32
+        ok = SendNotifyMessage(Application::instance()->getSystemHandle(), WM_SYSCOMMAND, SC_MINIMIZE, 0) != 0;
+
+        #elif defined(__linux__)
+        int screenNumber = 0;
+        xcb_connection_t* connection = xcb_connect(nullptr, &screenNumber);
+
+        if (connection && !xcb_connection_has_error(connection)) {
+            const xcb_setup_t* setup = xcb_get_setup(connection);
+            xcb_screen_iterator_t screens = xcb_setup_roots_iterator(setup);
+
+            for (int i = 0; i < screenNumber && screens.rem; ++i)
+                xcb_screen_next(&screens);
+
+            if (screens.rem) {
+                const xcb_window_t root = screens.data->root;
+                const xcb_window_t target = static_cast<xcb_window_t>(Application::instance()->getSystemHandle());
+
+                constexpr char atomName[] = "WM_CHANGE_STATE";
+                const auto atomCookie = xcb_intern_atom(connection, 0, sizeof(atomName) - 1, atomName);
+
+                xcb_intern_atom_reply_t* atomReply = xcb_intern_atom_reply(connection, atomCookie, nullptr);
+
+                if (atomReply) {
+                    xcb_client_message_event_t event{};
+                    event.response_type = XCB_CLIENT_MESSAGE;
+                    event.format = 32;
+                    event.window = target;
+                    event.type = atomReply->atom;
+                    event.data.data32[0] = 3; // IconicState
+
+                    std::free(atomReply);
+
+                    const auto sendCookie = xcb_send_event_checked(
+                        connection,
+                        0,
+                        root,
+                        XCB_EVENT_MASK_SUBSTRUCTURE_REDIRECT | XCB_EVENT_MASK_SUBSTRUCTURE_NOTIFY,
+                        reinterpret_cast<const char*>(&event)
+                    );
+
+                    xcb_generic_error_t* error = xcb_request_check(connection, sendCookie);
+
+                    ok = (error == nullptr);
+                    if (error) std::free(error);
+
+                    xcb_flush(connection);
+                }
+            }
+        }
+
+        if (connection) xcb_disconnect(connection);
+        #endif
+
+        if (!ok) args.error("Window could not be minimized!");
+
+        return 0;
+    }
+
+    static int window_maximize(lua_State* L) {
+        LuaStack args(L, "window.maximize");
+        bool ok = false;
+
+        #ifdef _WIN32
+        ok = SendNotifyMessage(Application::instance()->getSystemHandle(), WM_SYSCOMMAND, SC_MAXIMIZE, 0) != 0;
+
+        #elif defined(__linux__)
+        int screenNumber = 0;
+        xcb_connection_t* connection = xcb_connect(nullptr, &screenNumber);
+
+        if (connection && !xcb_connection_has_error(connection)) {
+            const xcb_setup_t* setup = xcb_get_setup(connection);
+            xcb_screen_iterator_t screens = xcb_setup_roots_iterator(setup);
+
+            for (int i = 0; i < screenNumber && screens.rem; ++i)
+                xcb_screen_next(&screens);
+
+            if (screens.rem) {
+                const xcb_window_t root = screens.data->root;
+                const xcb_window_t target = static_cast<xcb_window_t>(Application::instance()->getSystemHandle());
+
+                constexpr char stateName[] = "_NET_WM_STATE";
+                constexpr char maxVertName[] = "_NET_WM_STATE_MAXIMIZED_VERT";
+                constexpr char maxHorzName[] = "_NET_WM_STATE_MAXIMIZED_HORZ";
+
+                const auto stateCookie = xcb_intern_atom(connection, 0, sizeof(stateName) - 1, stateName);
+                const auto maxVertCookie = xcb_intern_atom(connection, 0, sizeof(maxVertName) - 1, maxVertName);
+                const auto maxHorzCookie = xcb_intern_atom(connection, 0, sizeof(maxHorzName) - 1, maxHorzName);
+
+                xcb_intern_atom_reply_t* stateReply = xcb_intern_atom_reply(connection, stateCookie, nullptr);
+                xcb_intern_atom_reply_t* maxVertReply = xcb_intern_atom_reply(connection, maxVertCookie, nullptr);
+                xcb_intern_atom_reply_t* maxHorzReply = xcb_intern_atom_reply(connection, maxHorzCookie, nullptr);
+
+                if (stateReply && maxVertReply && maxHorzReply) {
+                    xcb_client_message_event_t event{};
+                    event.response_type = XCB_CLIENT_MESSAGE;
+                    event.format = 32;
+                    event.window = target;
+                    event.type = stateReply->atom;
+
+                    event.data.data32[0] = 1; // _NET_WM_STATE_ADD
+                    event.data.data32[1] = maxVertReply->atom;
+                    event.data.data32[2] = maxHorzReply->atom;
+                    event.data.data32[3] = 1; // Source indication: application
+
+                    const auto sendCookie = xcb_send_event_checked(
+                        connection,
+                        0,
+                        root,
+                        XCB_EVENT_MASK_SUBSTRUCTURE_REDIRECT | XCB_EVENT_MASK_SUBSTRUCTURE_NOTIFY,
+                        reinterpret_cast<const char*>(&event)
+                    );
+
+                    xcb_generic_error_t* error = xcb_request_check(connection, sendCookie);
+
+                    ok = (error == nullptr);
+                    if (error) std::free(error);
+                }
+
+                if (stateReply) std::free(stateReply);
+                if (maxVertReply) std::free(maxVertReply);
+                if (maxHorzReply) std::free(maxHorzReply);
+
+                xcb_flush(connection);
+            }
+        }
+
+        if (connection) xcb_disconnect(connection);
+        #endif
+
+        if (!ok) args.error("Window could not be maximized!");
+
         return 0;
     }
 }

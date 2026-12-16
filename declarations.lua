@@ -327,6 +327,10 @@ function window.set_icon(icon) end
 ---@param style_code styles
 function window.set_style(style_code) end
 
+function window.minimize() end
+
+function window.maximize() end
+
 
 render = {}
 

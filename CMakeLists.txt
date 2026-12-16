@@ -67,7 +67,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     pkg_check_modules(LuaJIT REQUIRED IMPORTED_TARGET luajit)
 
     target_link_libraries(${PROJECT_NAME} PRIVATE
-        sfml-graphics sfml-system sfml-audio sfml-network
+        sfml-graphics sfml-system sfml-audio sfml-network xcb
         PkgConfig::LuaJIT
     )
 

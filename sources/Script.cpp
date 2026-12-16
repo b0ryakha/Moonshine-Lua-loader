@@ -121,7 +121,9 @@ void Script::open_API() {
         std::make_pair("set_vsync", API::window_set_vsync),
         std::make_pair("set_frame_limit", API::window_set_frame_limit),
         std::make_pair("set_icon", API::window_set_icon),
-        std::make_pair("set_style", API::window_set_style)
+        std::make_pair("set_style", API::window_set_style),
+        std::make_pair("minimize", API::window_minimize),
+        std::make_pair("maximize", API::window_maximize)
     });
 
     std::vector<std::pair<std::string, LuaMultiValue_t>> SFML_KEYS;
