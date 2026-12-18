@@ -12,16 +12,30 @@ inline std::mutex cursor_in_window_m;
 namespace API
 {
 	static int cursor_get_pos(lua_State* L) {
-        sf::Vector2i pos = sf::Mouse::getPosition(*Application::instance());
-        const sf::Vector2u window_size = Application::instance()->getSize();
+        LuaStack args(L, "cursor.get_pos");
 
-        pos.x = std::min(static_cast<unsigned>(std::max(pos.x, 0)), window_size.x);
-        pos.y = std::min(static_cast<unsigned>(std::max(pos.y, 0)), window_size.y);
+        bool regarding = args.empty() || args.get<bool>();
 
-        lhelper::push_object<Vector2>(L, {
-            lua_Number(pos.x),
-            lua_Number(pos.y)
-        });
+        if (regarding) {
+            sf::Vector2i pos = sf::Mouse::getPosition(*Application::instance());
+            const sf::Vector2u window_size = Application::instance()->getSize();
+
+            pos.x = std::min(static_cast<unsigned>(std::max(pos.x, 0)), window_size.x);
+            pos.y = std::min(static_cast<unsigned>(std::max(pos.y, 0)), window_size.y);
+
+            lhelper::push_object<Vector2>(L, {
+                lua_Number(pos.x),
+                lua_Number(pos.y)
+            });
+        }
+        else {
+            const sf::Vector2i pos = sf::Mouse::getPosition();
+
+            lhelper::push_object<Vector2>(L, {
+                lua_Number(pos.x),
+                lua_Number(pos.y)
+            });
+        }
 
         return 1;
 	}

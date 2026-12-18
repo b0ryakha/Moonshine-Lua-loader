@@ -636,8 +636,11 @@ local cursor_type_id = cursors.Arrow -- 'Arrow' type
 
 #### <a name="cursor.get_pos"></a> ```get_pos```
 ```lua
-cursor.get_pos(): Vector2
+cursor.get_pos([regarding: boolean]): Vector2
 ```
+| Name          | Type          | Description                          |
+| :---:         | :---:         | :---:                                |
+| regarding     | ```boolean``` | Is regarding window, default = true  |
 
 Returns the cursor [position](#vector2.new).
 

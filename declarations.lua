@@ -556,8 +556,9 @@ cursors = {
 }
 
 ---@nodiscard
+---@param regarding? boolean default = true
 ---@return Vector2
-function cursor.get_pos() end
+function cursor.get_pos(regarding) end
 
 ---@nodiscard
 ---@return boolean
