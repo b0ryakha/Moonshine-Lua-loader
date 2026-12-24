@@ -4,6 +4,8 @@
 
 #include "Application.hpp"
 
+#include <cmath>
+
 namespace API
 {
     struct View final : public sf::View {

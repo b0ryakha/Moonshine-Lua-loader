@@ -62,7 +62,7 @@ add_executable(${PROJECT_NAME}
 )
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    find_package(SFML 2.6 COMPONENTS graphics system audio network REQUIRED)
+    find_package(SFML 2.5.1 COMPONENTS graphics system audio network REQUIRED)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(LuaJIT REQUIRED IMPORTED_TARGET luajit)
 

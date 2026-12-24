@@ -6,6 +6,8 @@
 
 #include "Application.hpp"
 
+#include <cmath>
+
 namespace API
 {
     class Sprite final : public sf::Sprite {
