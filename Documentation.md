@@ -26,6 +26,7 @@
 
   - [hide()](#window.hide)
   - [show()](#window.show)
+  - [has_focus()](#window.has_focus)
   - [is_open()](#window.is_open)
   - [display()](#window.display)
   - [clear()](#window.clear)
@@ -48,13 +49,12 @@
   
 <details><summary>:wrench: Keyboard</summary>
 
-  - [get_pressed()](#keyboard.get_pressed)
   - [is_pressed()](#keyboard.is_pressed)
+  - [is_entered()](#keyboard.is_entered)
   </details>
   
 <details><summary>:mouse: Mouse</summary>
 
-  - [get_pressed()](#mouse.get_pressed)
   - [is_pressed()](#mouse.is_pressed)
   - [is_scrolling_up()](#mouse.is_scrolling_up)
   - [is_scrolling_down()](#mouse.is_scrolling_down)
@@ -356,6 +356,15 @@ Allows hide or show the window.
 
 ---
 
+#### <a name="window.has_focus"></a> ```has_focus```
+```lua
+window.has_focus(): boolean
+```
+
+Returns true if the window has focus, else false.
+
+---
+
 #### <a name="window.is_open"></a> ```is_open```
 ```lua
 window.is_open(): boolean
@@ -560,28 +569,28 @@ Maximize the window.
 local key_id = keys.W -- 'W' key on keyboard
 ```
 
-#### <a name="keyboard.get_pressed"></a> ```get_pressed```
-```lua
-keyboard.get_pressed([return_symbol: boolean]): keys | char
-```
-| Name          | Type       | Description                                        |
-| :---:         | :---:      | :---:                                              |
-| return_symbol | ```boolean``` | If true then function return char, default = false |
-
-Awaiting for pressing key and return [key](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Keyboard.php) / char.
-
----
-
 #### <a name="keyboard.is_pressed"></a> ```is_pressed```
 ```lua
-keyboard.is_pressed([key_code: keys]): boolean | char
+keyboard.is_pressed(key_code: keys): boolean
+keyboard.is_pressed(): table<integer, keys> | nil
 ```
 | Name     | Type       | Description          |
 | :---:    | :---:      | :---:                |
 | key_code | ```keys``` | key from 'keys' enum |
 
-Returns true if the specified key is pressed;
-if no key is provided, the function will return true for any key that is pressed, else false.
+Returns true if the key is pressed; otherwise, it will return false.
+If no key is provided, the function will return [keys](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Keyboard.php) if it was pressed;
+
+---
+
+#### <a name="keyboard.is_entered"></a> ```is_entered```
+```lua
+keyboard.is_entered(): boolean | string
+```
+
+Returns letter representation of the key if it was pressed;
+otherwise, it will return false.
+Note: if key is pressed that cannot be represented, function will return false.
 
 
 ### :mouse2: Mouse
@@ -590,24 +599,17 @@ if no key is provided, the function will return true for any key that is pressed
 local button_id = buttons.Left -- left mouse button
 ```
 
-#### <a name="mouse.get_pressed"></a> ```get_pressed```
-```lua
-mouse.get_pressed(): buttons
-```
-
-Awaiting for pressing button and return [button](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Mouse.php#a4fb128be433f9aafe66bc0c605daaa90).
-
----
-
 #### <a name="mouse.is_pressed"></a> ```is_pressed```
 ```lua
 mouse.is_pressed(button_code: buttons): boolean
+mouse.is_pressed(): buttons | nil
 ```
 | Name        | Type          | Description                |
 | :---:       | :---:         | :---:                      |
 | button_code | ```buttons``` | button from 'buttons' enum |
 
-Returns true if the button is pressed, else false.
+Returns true if the button is pressed; otherwise, it will return false.
+If no button is provided, the function will return [buttons](https://www.sfml-dev.org/documentation/2.5.1/classsf_1_1Mouse.php#a4fb128be433f9aafe66bc0c605daaa90) if it was pressed;
 
 ---
 

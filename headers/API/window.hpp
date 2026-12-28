@@ -37,6 +37,11 @@ namespace API
         return 0;
     }
 
+    static int window_has_focus(lua_State* L) {
+        lua_pushboolean(L, Application::instance()->hasFocus());
+        return 1;
+    }
+
     static int window_is_open(lua_State* L) {
         lua_pushboolean(L, Application::instance()->isOpen());
         return 1;

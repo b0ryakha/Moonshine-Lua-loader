@@ -106,6 +106,7 @@ void Script::open_API() {
 
     lhelper::register_table(lua_state, "window", {
         std::make_pair("set_visible", API::window_set_visible),
+        std::make_pair("has_focus", API::window_has_focus),
         std::make_pair("is_open", API::window_is_open),
         std::make_pair("get_size", API::window_get_size),
         std::make_pair("set_size", API::window_set_size),
@@ -126,27 +127,23 @@ void Script::open_API() {
         std::make_pair("maximize", API::window_maximize)
     });
 
-    std::vector<std::pair<std::string, LuaMultiValue_t>> SFML_KEYS;
     constexpr std::array<std::string_view, 101> SFML_KEYS_NAME = { "A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","Num0","Num1","Num2","Num3","Num4","Num5","Num6","Num7","Num8","Num9","Escape","LControl","LShift","LAlt","LSystem","RControl","RShift","RAlt","RSystem","Menu","LBracket","RBracket","Semicolon","Comma","Period","Quote","Slash","Backslash","Tilde","Equal","Hyphen","Space","Enter","Backspace","Tab","PageUp","PageDown","End","Home","Insert","Delete","Add","Subtract","Multiply","Divide","Left","Right","Up","Down","Numpad0","Numpad1","Numpad2","Numpad3","Numpad4","Numpad5","Numpad6","Numpad7","Numpad8","Numpad9","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","F13","F14","F15","Pause" };
+    std::vector<std::pair<std::string, LuaMultiValue_t>> SFML_KEYS;
+    SFML_KEYS.reserve(SFML_KEYS_NAME.size());
 
     for (int i = 0, size = SFML_KEYS_NAME.size(); i < size; ++i)
         SFML_KEYS.emplace_back(std::make_pair(SFML_KEYS_NAME[i], lua_Number(i)));
 
-    SFML_KEYS.emplace_back(std::make_pair("Dash", 56));
-    SFML_KEYS.emplace_back(std::make_pair("BackSpace", 59));
-    SFML_KEYS.emplace_back(std::make_pair("BackSlash", 53));
-    SFML_KEYS.emplace_back(std::make_pair("Semicolon", 48));
-    SFML_KEYS.emplace_back(std::make_pair("Return", 58));
-
     lhelper::register_table(lua_state, "keys", SFML_KEYS);
 
     lhelper::register_table(lua_state, "keyboard", {
-        std::make_pair("get_pressed", API::keyboard_get_pressed),
         std::make_pair("is_pressed", API::keyboard_is_pressed),
+        std::make_pair("is_entered", API::keyboard_is_entered),
     });
 
-    std::vector<std::pair<std::string, LuaMultiValue_t>> SFML_BUTTONS;
     constexpr std::array<std::string_view, 5> SFML_BUTTONS_NAME = { "Left", "Right", "Middle", "XButton1", "XButton2" };
+    std::vector<std::pair<std::string, LuaMultiValue_t>> SFML_BUTTONS;
+    SFML_BUTTONS.reserve(SFML_BUTTONS_NAME.size());
 
     for (int i = 0, size = SFML_BUTTONS_NAME.size(); i < size; ++i)
         SFML_BUTTONS.emplace_back(std::make_pair(SFML_BUTTONS_NAME[i], lua_Number(i)));
@@ -154,7 +151,6 @@ void Script::open_API() {
     lhelper::register_table(lua_state, "buttons", SFML_BUTTONS);
 
     lhelper::register_table(lua_state, "mouse", {
-        std::make_pair("get_pressed", API::mouse_get_pressed),
         std::make_pair("is_pressed", API::mouse_is_pressed),
         std::make_pair("is_scrolling_up", API::mouse_is_scrolling_up),
         std::make_pair("is_scrolling_down", API::mouse_is_scrolling_down),

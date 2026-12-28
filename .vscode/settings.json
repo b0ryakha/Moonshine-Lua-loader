@@ -1,0 +1,6 @@
+{
+    "clangd.arguments": [
+        "--header-insertion=never",
+        "--resource-dir=C:\\Program Files\\LLVM\\lib\\clang\\18"
+    ]
+}

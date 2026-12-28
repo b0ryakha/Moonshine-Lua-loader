@@ -275,6 +275,10 @@ function window.set_visible(is_visible) end
 
 ---@nodiscard
 ---@return boolean
+function window.has_focus() end
+
+---@nodiscard
+---@return boolean
 function window.is_open() end
 
 function window.display() end
@@ -683,15 +687,14 @@ keys = {
 	Pause = 0
 }
 
----@param return_symbol? boolean default = false
----@nodiscard
----@return keys | string -> key | symbol
-function keyboard.get_pressed(return_symbol) end
-
 ---@param key? keys
 ---@nodiscard
----@return boolean | string -> boolean | symbol
+---@return table<integer, keys> | nil
 function keyboard.is_pressed(key) end
+
+---@nodiscard
+---@return boolean | string -> letter key
+function keyboard.is_entered() end
 
 
 mouse = {}
@@ -705,13 +708,9 @@ buttons = {
 	XButton2 = 0
 }
 
+---@param button? buttons
 ---@nodiscard
----@return integer
-function mouse.get_pressed() end
-
----@param button buttons
----@nodiscard
----@return boolean
+---@return buttons | nil
 function mouse.is_pressed(button) end
 
 ---@nodiscard
