@@ -1,6 +1,8 @@
 #include "error_handler.hpp"
 #include "Application.hpp"
 
+#include <cmath>
+
 void throw_error(std::string error) {
     if (IS_SCRIPT_CLOSE) {
         IS_SCRIPT_CLOSE = false;

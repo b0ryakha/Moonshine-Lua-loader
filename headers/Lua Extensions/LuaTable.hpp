@@ -7,6 +7,7 @@
 #include "LuaUserdata.hpp"
 #include "LuaNil.hpp"
 
+#include <vector>
 #include <variant>
 #include <string>
 #include <array>

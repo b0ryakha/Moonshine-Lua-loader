@@ -47,7 +47,7 @@ public:
 #ifdef _WIN32
     static inline std::string font_path = "C:/WINDOWS/Fonts/";
 #elif defined(__linux__)
-    static inline std::string font_path = "/usr/share/fonts/TTF/";
+    static inline std::string font_path = "/usr/share/fonts/truetype/";
 #endif
 
     static Application* instance(int argc = 0, char** argv = nullptr);
