@@ -34,12 +34,11 @@ namespace API
         LuaStack args(L, "keyboard.is_pressed");
 
         if (args.size() == 0) {
-            bool is_pressed_symbol = Application::instance()->event.type == sf::Event::TextEntered && Application::instance()->event.text.unicode > 31 && Application::instance()->event.text.unicode < 128;
-            if (!is_pressed_symbol)
-                return 0;
-
             std::string tmp;
-            tmp += static_cast<char>(Application::instance()->event.text.unicode);
+
+            bool is_pressed_symbol = Application::instance()->event.type == sf::Event::TextEntered && Application::instance()->event.text.unicode > 31 && Application::instance()->event.text.unicode < 128;
+            if (is_pressed_symbol)
+                tmp += static_cast<char>(Application::instance()->event.text.unicode);
             
             lua_pushstring(L, tmp.c_str());
             return 1;
